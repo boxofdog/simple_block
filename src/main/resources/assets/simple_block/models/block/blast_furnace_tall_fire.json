@@ -1,0 +1,163 @@
+{
+	"credit": "Editable source: art/blockbench/blast_furnace_tall_fire.bbmodel",
+	"texture_size": [
+		512,
+		512
+	],
+	"textures": {
+		"0": "simple_block:block/blast_furnace_tall",
+		"particle": "simple_block:block/blast_furnace_tall"
+	},
+	"elements": [
+		{
+			"name": "fire_w_12",
+			"from": [
+				-8.8,
+				-4.0,
+				5.5
+			],
+			"to": [
+				-8.7,
+				-3.0,
+				10.5
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						1.1887,
+						8.6575,
+						1.3425,
+						8.6862
+					],
+					"texture": "#0"
+				}
+			},
+			"light_emission": 15
+		},
+		{
+			"name": "fire_w_14.5",
+			"from": [
+				-8.8,
+				-1.5,
+				5.5
+			],
+			"to": [
+				-8.7,
+				-0.5,
+				10.5
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						1.3762,
+						8.6575,
+						1.53,
+						8.6862
+					],
+					"texture": "#0"
+				}
+			},
+			"light_emission": 15
+		},
+		{
+			"name": "fire_w_17",
+			"from": [
+				-8.8,
+				1.0,
+				5.5
+			],
+			"to": [
+				-8.7,
+				2.0,
+				10.5
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						1.5637,
+						8.6575,
+						1.7175,
+						8.6862
+					],
+					"texture": "#0"
+				}
+			},
+			"light_emission": 15
+		},
+		{
+			"name": "fire_e_12",
+			"from": [
+				24.7,
+				-4.0,
+				5.5
+			],
+			"to": [
+				24.8,
+				-3.0,
+				10.5
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						1.7512,
+						8.6575,
+						1.905,
+						8.6862
+					],
+					"texture": "#0"
+				}
+			},
+			"light_emission": 15
+		},
+		{
+			"name": "fire_e_14.5",
+			"from": [
+				24.7,
+				-1.5,
+				5.5
+			],
+			"to": [
+				24.8,
+				-0.5,
+				10.5
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						1.9387,
+						8.6575,
+						2.0925,
+						8.6862
+					],
+					"texture": "#0"
+				}
+			},
+			"light_emission": 15
+		},
+		{
+			"name": "fire_e_17",
+			"from": [
+				24.7,
+				1.0,
+				5.5
+			],
+			"to": [
+				24.8,
+				2.0,
+				10.5
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						2.1263,
+						8.6575,
+						2.28,
+						8.6862
+					],
+					"texture": "#0"
+				}
+			},
+			"light_emission": 15
+		}
+	]
+}

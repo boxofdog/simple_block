@@ -61,7 +61,7 @@ import io.github.boxofdog.simpleblock.train.TrainContent;
 import io.github.boxofdog.simpleblock.tuning.Tuning;
 
 /**
- * M08 blast furnace: recipe and mirror, the one-piece 3x3x4 structure, the 516-ore
+ * M08 blast furnace: recipe and mirror, the one-piece six-block-high structure, the 516-ore
  * reservoir, fuel and mold, casting, save and load, cart and skip delivery into its hopper with their
  * refusals, the retired vanilla blast furnace in new villages, and the slower ordinary furnace.
  */
@@ -241,7 +241,7 @@ public class BlastFurnaceGameTests {
 	// ---- Structure ----
 
 	/**
-	 * M08-F2: the item places the whole 3x3x4 furnace facing the player, the clicked block its front middle
+	 * M08-F2: the item places the whole furnace (3x3, five high, and the hopper in the center on top) facing the player, the clicked block its front middle
 	 * bottom; it is used up. A block in the way stops it, item kept. Breaking any block of it breaks it all:
 	 * the furnace item drops with everything inside (reservoir ore as stacks, fuel, cast blocks). Broken
 	 * in creative, only the contents drop.
@@ -252,8 +252,10 @@ public class BlastFurnaceGameTests {
 		ServerLevel level = helper.getLevel();
 		ServerPlayer player = TestPlayers.create(helper, GameType.SURVIVAL, new BlockPos(18, 1, 1));
 		player.setYRot(0.0F);
-		// A block in the way at the top back corner: nothing is placed.
-		helper.setBlock(FRONT.offset(1, 3, 2), Blocks.STONE);
+		// A block in the way at the top back corner of the stack, or where the hopper goes: nothing is placed.
+		BlockPos corner = FRONT.offset(1, 4, 2);
+		BlockPos hopperPlace = FRONT.offset(0, 5, 1);
+		helper.setBlock(corner, Blocks.STONE);
 		player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(MetallurgyContent.BLAST_FURNACE_ITEM));
 		// The block clicked becomes the mold, two blocks in front of the furnace's front.
 		BlockPos floor = helper.absolutePos(FRONT.north(2).below());
@@ -261,15 +263,25 @@ public class BlastFurnaceGameTests {
 		player.gameMode.useItemOn(player, level, player.getMainHandItem(), InteractionHand.MAIN_HAND, hit);
 		helper.assertValueEqual(structureBlocks(helper, CONTROLLER), 0, "blocks placed with one in the way");
 		helper.assertValueEqual(player.getMainHandItem().getCount(), 1, "item kept");
-		helper.setBlock(FRONT.offset(1, 3, 2), Blocks.AIR);
+		helper.setBlock(corner, Blocks.AIR);
+		helper.setBlock(hopperPlace, Blocks.STONE);
 		player.gameMode.useItemOn(player, level, player.getMainHandItem(), InteractionHand.MAIN_HAND, hit);
-		helper.assertValueEqual(structureBlocks(helper, CONTROLLER), 38, "furnace blocks placed");
+		helper.assertValueEqual(structureBlocks(helper, CONTROLLER), 0, "blocks placed with one where the hopper goes");
+		helper.setBlock(hopperPlace, Blocks.AIR);
+		// The spaces around the hopper are not the furnace's: a bridge already there is no obstacle, and stays.
+		BlockPos bridge = hopperPlace.south();
+		helper.setBlock(bridge, Blocks.STONE);
+		player.gameMode.useItemOn(player, level, player.getMainHandItem(), InteractionHand.MAIN_HAND, hit);
+		helper.assertValueEqual(structureBlocks(helper, CONTROLLER), 48, "furnace blocks placed");
+		helper.assertBlockPresent(Blocks.STONE, bridge);
+		helper.setBlock(bridge, Blocks.AIR);
 		helper.assertTrue(player.getMainHandItem().isEmpty(), "item used up");
 		BlockState controller = level.getBlockState(helper.absolutePos(CONTROLLER));
 		helper.assertTrue(controller.is(MetallurgyContent.BLAST_FURNACE) && controller.getValue(BlastFurnaceBlock.FACING) == Direction.NORTH,
 			"controller in the middle of the second layer, facing the player: " + controller);
-		BlockState hopper = level.getBlockState(helper.absolutePos(CONTROLLER.above(2)));
-		helper.assertTrue(hopper.is(MetallurgyContent.BLAST_FURNACE_PART) && hopper.getValue(BlastFurnacePartBlock.LAYER) == 3, "hopper on top");
+		BlockState hopper = level.getBlockState(helper.absolutePos(CONTROLLER.above(4)));
+		helper.assertTrue(hopper.is(MetallurgyContent.BLAST_FURNACE_PART) && hopper.getValue(BlastFurnacePartBlock.LAYER) == 5
+			&& BlastFurnaceStructure.hopperAt(level, helper.absolutePos(CONTROLLER.above(4))) != null, "hopper on top, in the center");
 		helper.assertTrue(level.getBlockState(helper.absolutePos(FRONT)).is(MetallurgyContent.BLAST_FURNACE_PART), "front middle bottom block");
 		helper.assertTrue(level.getBlockState(helper.absolutePos(FRONT.north())).is(MetallurgyContent.BLAST_FURNACE_CHANNEL), "the channel in front");
 		helper.assertTrue(level.getBlockState(helper.absolutePos(FRONT.north(2))).is(MetallurgyContent.BLAST_FURNACE_MOLD), "the mold beyond it");
@@ -301,9 +313,49 @@ public class BlastFurnaceGameTests {
 		helper.assertValueEqual(dropped(helper, CONTROLLER, MetallurgyContent.BLAST_FURNACE_ITEM), 0, "no furnace item in creative");
 		helper.assertValueEqual(dropped(helper, CONTROLLER, Items.RAW_GOLD), 9, "contents still dropped in creative");
 		clearDrops(helper, CONTROLLER);
-		SimpleBlockTestLog.info("M08-F2: blocked placement refused (item kept); placed 38 blocks (furnace, channel, mold) facing the player; breaking one part dropped "
-			+ "the furnace item, 150 raw iron, 5 coal blocks and 7 iron blocks and cleared all 38; breaking the mold clears all 38 too; creative break dropped only the contents");
+		SimpleBlockTestLog.info("M08-F2: blocked placement refused (item kept); placed 48 blocks (furnace, channel, mold) facing the player; breaking one part dropped "
+			+ "the furnace item, 150 raw iron, 5 coal blocks and 7 iron blocks and cleared all 48; breaking the mold clears all 48 too; creative break dropped only the contents");
 		TestPlayers.remove(player);
+		helper.succeed();
+	}
+
+	/**
+	 * The redesigned furnace is solid where it is drawn and open beside its narrowing stack: the middle of
+	 * every layer and the hopper fill their blocks; the stack's corner blocks get emptier going up; the
+	 * hearth's side blocks are open at the outer edge above the footing; every block can still be aimed at.
+	 * The shape is the same from every side.
+	 */
+	@GameTest(structure = SHAFT)
+	public void furnaceIsSolidWhereItIsDrawn(GameTestHelper helper) {
+		floor(helper);
+		build(helper, CONTROLLER);
+		ServerLevel level = helper.getLevel();
+		java.util.function.Function<BlockPos, net.minecraft.world.phys.shapes.VoxelShape> shape = at ->
+			level.getBlockState(helper.absolutePos(at)).getCollisionShape(level, helper.absolutePos(at));
+		java.util.function.ToDoubleFunction<BlockPos> volume = at -> shape.apply(at).toAabbs().stream()
+			.mapToDouble(box -> box.getXsize() * box.getYsize() * box.getZsize()).sum();
+		for (int dy = -1; dy <= 4; dy++) {
+			helper.assertTrue(net.minecraft.world.level.block.Block.isShapeFullBlock(shape.apply(CONTROLLER.above(dy))), "the middle of layer " + (dy + 1) + " is solid");
+		}
+		for (BlockPos pos : BlastFurnaceStructure.blocks(helper.absolutePos(CONTROLLER), Direction.NORTH)) {
+			helper.assertFalse(level.getBlockState(pos).getShape(level, pos).isEmpty(), "every block can be aimed at: " + pos);
+		}
+		List<String> corners = new ArrayList<>();
+		for (int dy = 1; dy <= 2; dy++) {
+			double here = volume.applyAsDouble(CONTROLLER.offset(1, dy, 1));
+			double above = volume.applyAsDouble(CONTROLLER.offset(1, dy + 1, 1));
+			helper.assertTrue(above < here && above > 0.0, "the stack narrows from layer " + (dy + 1) + ": " + here + " -> " + above);
+			corners.add(String.format("%.2f", above));
+			for (int[] c : new int[][] {{-1, 1}, {1, -1}, {-1, -1}}) {
+				helper.assertTrue(Math.abs(volume.applyAsDouble(CONTROLLER.offset(c[0], dy, c[1])) - here) < 1.0E-6, "the same at every corner of layer " + (dy + 1));
+			}
+		}
+		// An arrow's width at the outer edge of the hearth's side: open above the footing, solid at the footing.
+		AABB edge = new AABB(helper.absolutePos(CONTROLLER.offset(1, -1, 0))).setMinX(helper.absolutePos(CONTROLLER.offset(1, -1, 0)).getX() + 0.8);
+		helper.assertTrue(level.noCollision(edge.setMinY(edge.minY + 0.25)), "open beside the hearth, over the footing");
+		helper.assertFalse(level.noCollision(edge), "the footing is solid");
+		SimpleBlockTestLog.info("Furnace redesign: middle and hopper solid, every block can be aimed at, corner blocks of layers 3 and 4 filled {}, "
+			+ "open beside the hearth over the footing", corners);
 		helper.succeed();
 	}
 
@@ -597,20 +649,20 @@ public class BlastFurnaceGameTests {
 	}
 
 	/**
-	 * M08-F6: a cart docked on a Loading Rail behind the furnace, beside the space over the hopper (the
-	 * back middle top block), level with the top of its rim, tips its raw iron in through its gate towards
-	 * the hopper: side-on (an east-west rail) and end-on (a north-south rail). A partial load fills
+	 * M08-F6: a cart docked on a Loading Rail on a bridge beside the space over the hopper (the center
+	 * block on top), level with the top of its rim, tips its raw iron in through its gate towards
+	 * the hopper: side-on (an east-west rail) and end-on (a north-south rail), from behind; and from the west. A partial load fills
 	 * the furnace to 516 and the rest stays in the cart. Refused, with the cart's gate shut and its cargo
-	 * unchanged: another metal than the furnace holds, coal, a full furnace, a block over the rim, and a
-	 * rail one level too low.
+	 * unchanged: another metal than the furnace holds, coal, a full furnace, a block over the rim, a
+	 * rail one level too high, and one behind the furnace, a block short of the hopper.
 	 */
 	@GameTest(structure = SHAFT, maxTicks = 1200)
 	public void cartsTipIntoTheHopper(GameTestHelper helper) {
 		floor(helper);
 		BlastFurnaceBlockEntity furnace = build(helper, CONTROLLER);
-		int rimY = CONTROLLER.getY() + 3;
-		// The hopper is the back middle block of the top layer; the rail stands behind the furnace, beside the space over its rim.
-		BlockPos over = new BlockPos(CONTROLLER.getX(), rimY, CONTROLLER.getZ() + 1);
+		int rimY = CONTROLLER.getY() + 5;
+		// The hopper is the center block on top; the rail stands on a block beside it, beside the space over its rim.
+		BlockPos over = new BlockPos(CONTROLLER.getX(), rimY, CONTROLLER.getZ());
 		BlockPos sideOn = over.south();
 		BlockPos endOn = over.south();
 		boolean[] failed = {false};
@@ -641,21 +693,31 @@ public class BlastFurnaceGameTests {
 					+ furnace.count() + ", cart " + MinecartCargo.cart(cart[0]).simpleBlock$count());
 				log.add("end-on partial: 16 of 50 to fill 516, 34 kept");
 				cart[0].discard();
+				rail(helper, over.west(), RailShape.NORTH_SOUTH);
+				furnace.setOre(Items.AIR, 0);
+				cart[0] = SkipGameTests.cartOn(helper, over.west(), Items.RAW_GOLD, 20);
+			}))
+			.thenIdle(40)
+			.thenExecute(CableGameTests.step(failed, () -> {
+				helper.assertTrue(furnace.count() == 20 && MinecartCargo.cart(cart[0]).simpleBlock$count() == 0, "from the west: all 20 in: " + furnace);
+				log.add("from the west 20 raw gold tipped in");
+				cart[0].discard();
+				helper.setBlock(over.west(), Blocks.AIR);
 			}));
-		record Refusal(String name, Item furnaceOre, int furnaceCount, Item cartItem, int cartCount, boolean block, boolean low) {
+		record Refusal(String name, Item furnaceOre, int furnaceCount, Item cartItem, int cartCount, boolean block, BlockPos rail) {
 		}
 		List<Refusal> refusals = List.of(
-			new Refusal("copper cart, iron furnace", Items.RAW_IRON, 100, Items.RAW_COPPER, 100, false, false),
-			new Refusal("coal cart", Items.AIR, 0, Items.COAL, 100, false, false),
-			new Refusal("full furnace", Items.RAW_IRON, 516, Items.RAW_IRON, 100, false, false),
-			new Refusal("block over the rim", Items.AIR, 0, Items.RAW_IRON, 100, true, false),
-			new Refusal("rail one level low", Items.AIR, 0, Items.RAW_IRON, 100, false, true));
+			new Refusal("copper cart, iron furnace", Items.RAW_IRON, 100, Items.RAW_COPPER, 100, false, endOn),
+			new Refusal("coal cart", Items.AIR, 0, Items.COAL, 100, false, endOn),
+			new Refusal("full furnace", Items.RAW_IRON, 516, Items.RAW_IRON, 100, false, endOn),
+			new Refusal("block over the rim", Items.AIR, 0, Items.RAW_IRON, 100, true, endOn),
+			new Refusal("rail one level high", Items.AIR, 0, Items.RAW_IRON, 100, false, endOn.above()),
+			new Refusal("rail a block short", Items.AIR, 0, Items.RAW_IRON, 100, false, endOn.south()));
 		for (Refusal r : refusals) {
-			BlockPos at = r.low() ? endOn.below() : endOn;
+			BlockPos at = r.rail();
 			sequence = sequence
 				.thenExecute(CableGameTests.step(failed, () -> {
 					helper.setBlock(endOn, Blocks.AIR);
-					helper.setBlock(endOn.below(), Blocks.AIR);
 					rail(helper, at, RailShape.NORTH_SOUTH);
 					if (r.block()) {
 						helper.setBlock(over, Blocks.STONE);
@@ -681,19 +743,19 @@ public class BlastFurnaceGameTests {
 
 	/**
 	 * M08-F7: a hung skip whose bottom is level with the top of the hopper's rim, the hopper in front of
-	 * it, is a furnace station: it empties its chute into the furnace (its discharge gate open). A copper
-	 * skip at an iron furnace, a coal skip and a full furnace move nothing; an unhung skip there has no
-	 * station.
+	 * it across one open block (a shaft right behind the furnace), is a furnace station: it empties its chute into the furnace (its discharge gate open). A copper
+	 * skip at an iron furnace, a coal skip and a full furnace move nothing; an unhung skip there, or one with
+	 * a block in the chute's way, has no station.
 	 */
 	@GameTest(structure = SHAFT, maxTicks = 1200)
 	public void skipEmptiesItsChuteIntoTheHopper(GameTestHelper helper) {
 		ServerPlayer player = TestPlayers.create(helper, GameType.SURVIVAL, new BlockPos(8, 1, 6));
 		SkipGameTests.layShaft(helper, player);
-		// The furnace in front of (north of) the shaft column, its top layer at y 4: front middle bottom (12, 1, 2).
+		// The furnace in front of (north of) the shaft column, its hopper at y 6: front middle bottom (12, 1, 2).
 		BlockPos controller = BlastFurnaceStructure.controllerFor(new BlockPos(12, 1, 2), Direction.NORTH);
 		BlastFurnaceBlockEntity furnace = build(helper, controller);
 		OreSkip skip = SkipGameTests.spawnSkip(helper, SkipGameTests.COLUMN);
-		double furnaceStop = 5.0;
+		double furnaceStop = 7.0;
 		boolean[] failed = {false};
 		List<String> log = new ArrayList<>();
 		helper.startSequence()
@@ -711,6 +773,11 @@ public class BlastFurnaceGameTests {
 				SkipGameTests.holdAt(helper, skip, furnaceStop, Items.RAW_IRON, 200);
 				SkipStations.Station station = SkipStations.station(helper.getLevel(), skip, skip.getY());
 				helper.assertTrue(station != null && station.mode() == SkipStations.Mode.FURNACE, "furnace station: " + station);
+				// The open block between them blocked: no station.
+				BlockPos gap = controller.above(5).south();
+				helper.setBlock(gap, Blocks.STONE);
+				helper.assertTrue(SkipStations.station(helper.getLevel(), skip, skip.getY()) == null, "no station with a block in the chute's way");
+				helper.setBlock(gap, Blocks.AIR);
 					}))
 			.thenIdle(8)
 			.thenExecute(CableGameTests.step(failed, () -> helper.assertTrue(skip.gateOpen(), "discharge gate open")))

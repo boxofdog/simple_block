@@ -1,6 +1,6 @@
 {
 	"textures": {
-		"particle": "simple_block:block/blast_furnace"
+		"particle": "simple_block:block/blast_furnace_tall"
 	},
 	"elements": []
 }

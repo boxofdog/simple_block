@@ -1,0 +1,176 @@
+{
+	"credit": "Editable source: art/blockbench/blast_furnace_tall_spout_pour.bbmodel",
+	"texture_size": [
+		512,
+		512
+	],
+	"textures": {
+		"0": "simple_block:block/blast_furnace_tall",
+		"particle": "simple_block:block/blast_furnace_tall"
+	},
+	"elements": [
+		{
+			"name": "flow_head",
+			"from": [
+				5.0,
+				22.0,
+				11.0
+			],
+			"to": [
+				11.0,
+				23.3,
+				23.8
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0.7825,
+						8.6575,
+						0.9675,
+						8.6956
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						13.595,
+						7.2512,
+						13.78,
+						7.6488
+					],
+					"texture": "#0"
+				}
+			},
+			"rotation": {
+				"angle": -11,
+				"axis": "x",
+				"origin": [
+					8.0,
+					22.0,
+					24.0
+				]
+			},
+			"light_emission": 15
+		},
+		{
+			"name": "flow_beak",
+			"from": [
+				5.6,
+				22.0,
+				-3.0
+			],
+			"to": [
+				10.4,
+				23.3,
+				11.0
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						1.0012,
+						8.6575,
+						1.1487,
+						8.6956
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						12.9388,
+						7.2512,
+						13.0862,
+						7.6863
+					],
+					"texture": "#0"
+				}
+			},
+			"rotation": {
+				"angle": -11,
+				"axis": "x",
+				"origin": [
+					8.0,
+					22.0,
+					24.0
+				]
+			},
+			"light_emission": 15
+		},
+		{
+			"name": "tap_glow",
+			"from": [
+				3.6,
+				22.0,
+				23.5
+			],
+			"to": [
+				12.4,
+				26.9,
+				23.6
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0.47,
+						8.6575,
+						0.7425,
+						8.8081
+					],
+					"texture": "#0"
+				}
+			},
+			"light_emission": 15
+		},
+		{
+			"name": "stream",
+			"from": [
+				6.2,
+				8.0,
+				-3.1
+			],
+			"to": [
+				9.8,
+				18.2,
+				-1.6
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						13.8138,
+						7.2512,
+						13.9238,
+						7.5675
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						13.97,
+						7.2512,
+						14.0144,
+						7.5675
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						14.0638,
+						7.2512,
+						14.1738,
+						7.5675
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						14.22,
+						7.2512,
+						14.2644,
+						7.5675
+					],
+					"texture": "#0"
+				}
+			},
+			"light_emission": 15
+		}
+	]
+}

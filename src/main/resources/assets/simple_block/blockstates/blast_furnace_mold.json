@@ -1,8 +1,38 @@
 {
 	"multipart": [
 		{
+			"when": {
+				"facing": "north"
+			},
 			"apply": {
-				"model": "simple_block:block/blast_furnace_mold"
+				"model": "simple_block:block/blast_furnace_tall_mold"
+			}
+		},
+		{
+			"when": {
+				"facing": "east"
+			},
+			"apply": {
+				"model": "simple_block:block/blast_furnace_tall_mold",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"facing": "south"
+			},
+			"apply": {
+				"model": "simple_block:block/blast_furnace_tall_mold",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"facing": "west"
+			},
+			"apply": {
+				"model": "simple_block:block/blast_furnace_tall_mold",
+				"y": 270
 			}
 		},
 		{
@@ -10,7 +40,7 @@
 				"fill": "1"
 			},
 			"apply": {
-				"model": "simple_block:block/blast_furnace_mold_molten_1"
+				"model": "simple_block:block/blast_furnace_tall_mold_molten_1"
 			}
 		},
 		{
@@ -18,7 +48,7 @@
 				"fill": "2"
 			},
 			"apply": {
-				"model": "simple_block:block/blast_furnace_mold_molten_2"
+				"model": "simple_block:block/blast_furnace_tall_mold_molten_2"
 			}
 		},
 		{
@@ -26,7 +56,7 @@
 				"fill": "3"
 			},
 			"apply": {
-				"model": "simple_block:block/blast_furnace_mold_molten_3"
+				"model": "simple_block:block/blast_furnace_tall_mold_molten_3"
 			}
 		},
 		{
@@ -34,7 +64,7 @@
 				"fill": "4"
 			},
 			"apply": {
-				"model": "simple_block:block/blast_furnace_mold_molten_4"
+				"model": "simple_block:block/blast_furnace_tall_mold_molten_4"
 			}
 		},
 		{
@@ -42,7 +72,7 @@
 				"fill": "5"
 			},
 			"apply": {
-				"model": "simple_block:block/blast_furnace_mold_molten_5"
+				"model": "simple_block:block/blast_furnace_tall_mold_molten_5"
 			}
 		},
 		{
@@ -50,7 +80,7 @@
 				"fill": "6"
 			},
 			"apply": {
-				"model": "simple_block:block/blast_furnace_mold_molten_6"
+				"model": "simple_block:block/blast_furnace_tall_mold_molten_6"
 			}
 		},
 		{
@@ -58,7 +88,7 @@
 				"fill": "7"
 			},
 			"apply": {
-				"model": "simple_block:block/blast_furnace_mold_molten_7"
+				"model": "simple_block:block/blast_furnace_tall_mold_molten_7"
 			}
 		},
 		{
@@ -66,7 +96,7 @@
 				"fill": "8"
 			},
 			"apply": {
-				"model": "simple_block:block/blast_furnace_mold_molten_8"
+				"model": "simple_block:block/blast_furnace_tall_mold_molten_8"
 			}
 		},
 		{

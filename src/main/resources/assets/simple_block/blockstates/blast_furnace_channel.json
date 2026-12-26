@@ -5,16 +5,16 @@
 				"facing": "north"
 			},
 			"apply": {
-				"model": "simple_block:block/blast_furnace_channel"
+				"model": "simple_block:block/blast_furnace_tall_spout"
 			}
 		},
 		{
 			"when": {
-				"facing": "north",
-				"pouring": "true"
+				"pouring": "true",
+				"facing": "north"
 			},
 			"apply": {
-				"model": "simple_block:block/blast_furnace_channel_pour"
+				"model": "simple_block:block/blast_furnace_tall_spout_pour"
 			}
 		},
 		{
@@ -22,17 +22,17 @@
 				"facing": "east"
 			},
 			"apply": {
-				"model": "simple_block:block/blast_furnace_channel",
+				"model": "simple_block:block/blast_furnace_tall_spout",
 				"y": 90
 			}
 		},
 		{
 			"when": {
-				"facing": "east",
-				"pouring": "true"
+				"pouring": "true",
+				"facing": "east"
 			},
 			"apply": {
-				"model": "simple_block:block/blast_furnace_channel_pour",
+				"model": "simple_block:block/blast_furnace_tall_spout_pour",
 				"y": 90
 			}
 		},
@@ -41,17 +41,17 @@
 				"facing": "south"
 			},
 			"apply": {
-				"model": "simple_block:block/blast_furnace_channel",
+				"model": "simple_block:block/blast_furnace_tall_spout",
 				"y": 180
 			}
 		},
 		{
 			"when": {
-				"facing": "south",
-				"pouring": "true"
+				"pouring": "true",
+				"facing": "south"
 			},
 			"apply": {
-				"model": "simple_block:block/blast_furnace_channel_pour",
+				"model": "simple_block:block/blast_furnace_tall_spout_pour",
 				"y": 180
 			}
 		},
@@ -60,17 +60,17 @@
 				"facing": "west"
 			},
 			"apply": {
-				"model": "simple_block:block/blast_furnace_channel",
+				"model": "simple_block:block/blast_furnace_tall_spout",
 				"y": 270
 			}
 		},
 		{
 			"when": {
-				"facing": "west",
-				"pouring": "true"
+				"pouring": "true",
+				"facing": "west"
 			},
 			"apply": {
-				"model": "simple_block:block/blast_furnace_channel_pour",
+				"model": "simple_block:block/blast_furnace_tall_spout_pour",
 				"y": 270
 			}
 		}

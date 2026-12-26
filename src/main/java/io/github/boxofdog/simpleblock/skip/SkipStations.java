@@ -39,7 +39,8 @@ import io.github.boxofdog.simpleblock.tuning.Tuning;
  * </table>
  *
  * <p>M08 adds a third: a skip whose bottom is level with the top of a blast furnace's hopper rim, the
- * hopper in front of it, empties its chute into the furnace ({@link Mode#FURNACE}; the discharge gate
+ * hopper in front of it (next to it, or one open block away: the reach from a shaft right behind the
+ * furnace to its center), empties its chute into the furnace ({@link Mode#FURNACE}; the discharge gate
  * opens; the furnace takes only raw metal of the kind it holds, up to its 516).
  *
  * <p>A station is a Loading Rail in front of the skip ({@link OreSkip#facing()}) at one of those two
@@ -63,6 +64,8 @@ import io.github.boxofdog.simpleblock.tuning.Tuning;
 public final class SkipStations {
 	/** Ticks the lid, gate or ramp takes to open or close. */
 	static final int DOOR_TICKS = 10;
+	/** How many blocks in front of a skip a furnace's hopper can be. */
+	static final int FURNACE_REACH = 2;
 
 	public enum Mode {
 		/** Cart to skip, the cart level with the bridle. */
@@ -186,16 +189,22 @@ public final class SkipStations {
 
 	/**
 	 * M08: a skip standing with its bottom level with the top of a blast furnace's hopper rim, the hopper
-	 * in front of it ({@link OreSkip#facing()}): its chute's lip reaches over the rim. The space over the
-	 * rim in front of the chute must be open.
+	 * in front of it ({@link OreSkip#facing()}), next to it or {@value #FURNACE_REACH} blocks away: a shaft right
+	 * behind the furnace is one block from the hopper in its center. Every space from the chute to over the
+	 * rim must be open.
 	 */
 	private static @Nullable Station furnaceStation(Level level, OreSkip skip, double bottomY) {
-		BlockPos overRim = BlockPos.containing(skip.getX(), Math.rint(bottomY), skip.getZ()).relative(skip.facing());
-		BlockPos hopper = overRim.below();
-		if (BlastFurnaceStructure.hopperAt(level, hopper) == null || !level.getBlockState(overRim).getCollisionShape(level, overRim).isEmpty()) {
-			return null;
+		BlockPos over = BlockPos.containing(skip.getX(), Math.rint(bottomY), skip.getZ());
+		for (int out = 1; out <= FURNACE_REACH; out++) {
+			over = over.relative(skip.facing());
+			if (!level.getBlockState(over).getCollisionShape(level, over).isEmpty()) {
+				return null;
+			}
+			if (BlastFurnaceStructure.hopperAt(level, over.below()) != null) {
+				return new Station(over.below(), null, Mode.FURNACE, skip.facing());
+			}
 		}
-		return new Station(hopper.immutable(), null, Mode.FURNACE, skip.facing());
+		return null;
 	}
 
 	/** How many items could move now at {@code station}: from its source, as many as its destination has room for. */

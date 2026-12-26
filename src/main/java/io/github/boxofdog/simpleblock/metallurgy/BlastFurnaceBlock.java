@@ -32,8 +32,8 @@ import net.minecraft.world.phys.BlockHitResult;
 /**
  * M08 blast furnace: the controller block, the middle of the stack's lower layer
  * ({@link BlastFurnaceStructure}). It holds the furnace's inventories ({@link BlastFurnaceBlockEntity})
- * and draws layers 0-2: the brick stack facing {@link #FACING} (the front, with the firebox door and the
- * casting mold), its fire when {@link #LIT} and the molten pour when {@link #POURING}.
+ * and draws the furnace's lower half, facing {@link #FACING} (the front, with the tap), and the fire in its
+ * side doors when {@link #LIT}; the {@link BlastFurnaceChannelBlock channel} draws the pour.
  *
  * <p>Using any block of the furnace opens its screen. Breaking any block of it breaks the whole furnace:
  * the furnace item drops (not for a creative player) and so does everything inside, as ordinary

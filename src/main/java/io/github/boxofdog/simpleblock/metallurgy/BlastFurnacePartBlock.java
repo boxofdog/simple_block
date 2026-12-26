@@ -19,19 +19,22 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * M08: every block of the furnace except its controller. It has no item and drops nothing itself:
  * using it uses the furnace, breaking it breaks the whole furnace ({@link BlastFurnaceBlock#dismantle}),
- * and picking it gives the furnace item. Only the middle of the top layer has a model (the hopper);
- * the controller draws the rest.
+ * and picking it gives the furnace item. The middle block of the fourth layer draws the upper stack and
+ * the hopper itself; the controller draws the rest. Each has the shape of the part of the furnace in it
+ * ({@link BlastFurnaceShape}), so the space beside the narrowing stack is open.
  */
 public class BlastFurnacePartBlock extends Block {
-	/** Offset from the controller across x and z (0..2, the controller at 1), and the layer (0..3, the controller's is 1). */
+	/** Offset from the controller across x and z (0..2, the controller at 1), and the layer (0..5, the controller's is 1). */
 	public static final IntegerProperty DX = IntegerProperty.create("dx", 0, 2);
 	public static final IntegerProperty LAYER = IntegerProperty.create("layer", 0, BlastFurnaceStructure.LAYERS - 1);
 	public static final IntegerProperty DZ = IntegerProperty.create("dz", 0, 2);
-	/** The furnace's facing (its front): which top block is the hopper, and how the crown is turned. */
+	/** The furnace's facing (its front): where its channel and mold are, and how the stack is turned. */
 	public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 
 	public BlastFurnacePartBlock(BlockBehaviour.Properties properties) {
@@ -42,6 +45,11 @@ public class BlastFurnacePartBlock extends Block {
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
 		builder.add(DX, LAYER, DZ, FACING);
+	}
+
+	@Override
+	protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+		return BlastFurnaceShape.of(state.getValue(DX), state.getValue(LAYER), state.getValue(DZ));
 	}
 
 	private static @Nullable BlockPos controller(BlockState state, BlockPos pos) {

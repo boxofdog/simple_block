@@ -13,7 +13,18 @@
 				"facing": "north"
 			},
 			"apply": {
-				"model": "simple_block:block/blast_furnace_crown"
+				"model": "simple_block:block/blast_furnace_tall_stack"
+			}
+		},
+		{
+			"when": {
+				"dx": "1",
+				"layer": "5",
+				"dz": "1",
+				"facing": "north"
+			},
+			"apply": {
+				"model": "simple_block:block/blast_furnace_tall_top"
 			}
 		},
 		{
@@ -24,7 +35,19 @@
 				"facing": "east"
 			},
 			"apply": {
-				"model": "simple_block:block/blast_furnace_crown",
+				"model": "simple_block:block/blast_furnace_tall_stack",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"dx": "1",
+				"layer": "5",
+				"dz": "1",
+				"facing": "east"
+			},
+			"apply": {
+				"model": "simple_block:block/blast_furnace_tall_top",
 				"y": 90
 			}
 		},
@@ -36,7 +59,19 @@
 				"facing": "south"
 			},
 			"apply": {
-				"model": "simple_block:block/blast_furnace_crown",
+				"model": "simple_block:block/blast_furnace_tall_stack",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"dx": "1",
+				"layer": "5",
+				"dz": "1",
+				"facing": "south"
+			},
+			"apply": {
+				"model": "simple_block:block/blast_furnace_tall_top",
 				"y": 180
 			}
 		},
@@ -48,52 +83,20 @@
 				"facing": "west"
 			},
 			"apply": {
-				"model": "simple_block:block/blast_furnace_crown",
+				"model": "simple_block:block/blast_furnace_tall_stack",
 				"y": 270
 			}
 		},
 		{
 			"when": {
 				"dx": "1",
-				"layer": "3",
-				"dz": "2",
-				"facing": "north"
-			},
-			"apply": {
-				"model": "simple_block:block/blast_furnace_hopper"
-			}
-		},
-		{
-			"when": {
-				"dx": "0",
-				"layer": "3",
-				"dz": "1",
-				"facing": "east"
-			},
-			"apply": {
-				"model": "simple_block:block/blast_furnace_hopper"
-			}
-		},
-		{
-			"when": {
-				"dx": "1",
-				"layer": "3",
-				"dz": "0",
-				"facing": "south"
-			},
-			"apply": {
-				"model": "simple_block:block/blast_furnace_hopper"
-			}
-		},
-		{
-			"when": {
-				"dx": "2",
-				"layer": "3",
+				"layer": "5",
 				"dz": "1",
 				"facing": "west"
 			},
 			"apply": {
-				"model": "simple_block:block/blast_furnace_hopper"
+				"model": "simple_block:block/blast_furnace_tall_top",
+				"y": 270
 			}
 		}
 	]

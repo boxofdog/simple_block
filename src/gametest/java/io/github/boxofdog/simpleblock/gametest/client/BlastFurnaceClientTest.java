@@ -105,10 +105,10 @@ public class BlastFurnaceClientTest implements FabricClientGameTest {
 		int serverBlocks = server.computeOnServer(s -> count(s.overworld(), controller));
 		int clientBlocks = context.computeOnClient(client -> count(client.level, controller));
 		BlockState clientController = context.computeOnClient(client -> client.level.getBlockState(controller));
-		server.runCommand("tp @a 10.5 " + front.getY() + " -2.5 0 10");
+		server.runCommand("tp @a 10.5 " + front.getY() + " -2.5 0 -6");
 		context.waitTicks(10);
 		context.takeScreenshot(shots + "-front");
-		server.runCommand("tp @a 15.5 " + (front.getY() + 7) + " 2.5 35 35");
+		server.runCommand("tp @a 15.5 " + (front.getY() + 9) + " 2.5 35 35");
 		context.waitTicks(10);
 		context.takeScreenshot(shots + "-hopper");
 		// Lit and casting: a short cast (160 ticks) for the pictures.
@@ -118,7 +118,7 @@ public class BlastFurnaceClientTest implements FabricClientGameTest {
 			furnace.setOre(Items.RAW_IRON, 100);
 			furnace.items().setItem(BlastFurnaceBlockEntity.FUEL_SLOT, new net.minecraft.world.item.ItemStack(Items.COAL_BLOCK, 4));
 		});
-		server.runCommand("tp @a 10.5 " + front.getY() + " -2.5 0 10");
+		server.runCommand("tp @a 10.5 " + front.getY() + " -2.5 0 -6");
 		context.waitTicks(20);
 		boolean lit = context.computeOnClient(client -> client.level.getBlockState(controller).getValue(BlastFurnaceBlock.LIT));
 		context.takeScreenshot(shots + "-lit");
@@ -150,7 +150,7 @@ public class BlastFurnaceClientTest implements FabricClientGameTest {
 		context.waitTicks(5);
 		String moldShows = context.computeOnClient(client -> client.level.getBlockState(moldPos).getValue(BlastFurnaceMoldBlock.CONTENT).getSerializedName());
 		context.takeScreenshot(shots + "-casting");
-		server.runCommand("tp @a " + (front.getX() + 4.5) + " " + (front.getY() + 1) + " " + (front.getZ() - 6.5) + " 28 12");
+		server.runCommand("tp @a " + (front.getX() + 7.5) + " " + (front.getY() + 3) + " " + (front.getZ() - 8.5) + " 35 8");
 		context.waitTicks(5);
 		context.takeScreenshot(shots + "-three-quarter");
 		int cast = server.computeOnServer(s -> ((BlastFurnaceBlockEntity) s.overworld().getBlockEntity(controller)).mold().getCount());
@@ -158,7 +158,7 @@ public class BlastFurnaceClientTest implements FabricClientGameTest {
 			+ "lit {}, pouring {}, mold filled {}/8 part way through the first cast, then the cast block ({}, fill {}), the next fill {}/8 over it; "
 			+ "{} blocks cast at cast_ticks 160; the mold then shows {}", shots, serverBlocks, clientBlocks, clientController, lit, pouring, midFill,
 			solidShows[0], solidFill[0], nextFill, cast, moldShows);
-		assertTrue(serverBlocks == 38 && clientBlocks == 38, "the whole furnace should be placed: server " + serverBlocks + ", client " + clientBlocks);
+		assertTrue(serverBlocks == 48 && clientBlocks == 48, "the whole furnace should be placed: server " + serverBlocks + ", client " + clientBlocks);
 		assertTrue(clientController.is(MetallurgyContent.BLAST_FURNACE) && clientController.getValue(BlastFurnaceBlock.FACING)
 			== net.minecraft.core.Direction.NORTH, "controller facing the player: " + clientController);
 		assertTrue(moldShows.equals("iron"), "the mold should show the cast iron block, shows " + moldShows);

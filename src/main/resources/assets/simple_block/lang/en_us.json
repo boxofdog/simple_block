@@ -97,7 +97,7 @@
 	"simple_block.blast_furnace.other_ore": "The furnace holds %s: it takes no other ore until that is used or taken out",
 	"simple_block.blast_furnace.full": "The furnace is full: %s / %s",
 	"simple_block.blast_furnace.too_heavy": "Too heavy: you can't carry any more %s",
-	"simple_block.blast_furnace.no_room": "The furnace needs a clear space 3 blocks wide, 5 deep and 4 high (the mold where you click)",
+	"simple_block.blast_furnace.no_room": "The furnace needs a clear space 3 blocks wide, 5 deep and 6 high (the mold where you click)",
 	"block.simple_block.blast_furnace_channel": "Blast Furnace",
 	"block.simple_block.blast_furnace_mold": "Blast Furnace",
 	"simple_block.far_drum.hoisting": "A skip hangs on this cable: take it off first",

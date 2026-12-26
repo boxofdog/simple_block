@@ -22,10 +22,10 @@ import io.github.boxofdog.simpleblock.train.LoadingTracks;
 import io.github.boxofdog.simpleblock.tuning.Tuning;
 
 /**
- * M08: freight carts tipping into the furnace's hopper (the back middle block of its top layer), the
+ * M08: freight carts tipping into the furnace's hopper (the center block on top of its stack), the
  * M07 way a cart tips into a skip. A cart docked on a Loading Rail (end-on or side-on) <b>beside the
- * space over the hopper, level with the top of its rim</b> (behind the furnace, or on its crown beside
- * the hopper), opens its gate towards the hopper and its cargo pours diagonally down over the rim. The
+ * space over the hopper, level with the top of its rim</b> (on a charging bridge built up beside the
+ * hopper, from any side), opens its gate towards the hopper and its cargo pours diagonally down over the rim. The
  * space over the rim must be open.
  *
  * <p>The furnace takes only raw iron, copper or gold, one kind at a time, up to its 516: a cart with
@@ -58,7 +58,7 @@ public final class BlastFurnaceFreight {
 		if (!state.is(MetallurgyContent.BLAST_FURNACE)) {
 			return stations;
 		}
-		BlockPos over = BlastFurnaceStructure.hopper(controller, state.getValue(BlastFurnaceBlock.FACING)).above();
+		BlockPos over = BlastFurnaceStructure.hopper(controller).above();
 		if (!level.getBlockState(over).getCollisionShape(level, over).isEmpty()) {
 			return stations;
 		}

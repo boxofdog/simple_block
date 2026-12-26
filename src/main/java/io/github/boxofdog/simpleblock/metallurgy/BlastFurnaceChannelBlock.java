@@ -12,14 +12,17 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * M08: the tapping channel, the block in front of the furnace's middle: an iron trough on a trestle
- * stepping down from the tap in the furnace's iron front to the mold beyond. It shows molten metal
+ * M08: the tapping channel, the block in front of the furnace's middle: an iron spout on two legs,
+ * sloping from the tap to the mold beyond (its trough stands a little above its own block). It shows molten metal
  * running while the furnace {@link #POURING pours} a cast.
  */
 public class BlastFurnaceChannelBlock extends BlastFurnaceAttachmentBlock {
 	public static final BooleanProperty POURING = BlastFurnaceBlock.POURING;
-	private static final VoxelShape NORTH_SOUTH = Block.box(4.0, 0.0, 0.0, 12.0, 16.0, 16.0);
-	private static final VoxelShape EAST_WEST = Block.box(0.0, 0.0, 4.0, 16.0, 16.0, 12.0);
+	private static final VoxelShape NORTH_SOUTH = Block.box(1.0, 0.0, 0.0, 15.0, 16.0, 16.0);
+	private static final VoxelShape EAST_WEST = Block.box(0.0, 0.0, 1.0, 16.0, 16.0, 15.0);
+
+	private static final VoxelShape NORTH_SOUTH_SOLID = Block.box(1.0, 0.0, 0.0, 15.0, 23.0, 16.0);
+	private static final VoxelShape EAST_WEST_SOLID = Block.box(0.0, 0.0, 1.0, 16.0, 23.0, 15.0);
 
 	public BlastFurnaceChannelBlock(BlockBehaviour.Properties properties) {
 		super(properties, 1);
@@ -34,5 +37,11 @@ public class BlastFurnaceChannelBlock extends BlastFurnaceAttachmentBlock {
 	@Override
 	protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
 		return state.getValue(FACING).getAxis() == Direction.Axis.Z ? NORTH_SOUTH : EAST_WEST;
+	}
+
+	/** The trough's walls stand above the block: solid up to them, as a fence is. */
+	@Override
+	protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+		return state.getValue(FACING).getAxis() == Direction.Axis.Z ? NORTH_SOUTH_SOLID : EAST_WEST_SOLID;
 	}
 }

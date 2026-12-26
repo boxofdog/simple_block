@@ -1,0 +1,74 @@
+{
+	"credit": "Editable source: art/blockbench/blast_furnace_tall_mold_molten.bbmodel",
+	"texture_size": [
+		512,
+		512
+	],
+	"textures": {
+		"0": "simple_block:block/blast_furnace_tall",
+		"particle": "simple_block:block/blast_furnace_tall"
+	},
+	"elements": [
+		{
+			"name": "molten",
+			"from": [
+				1.0,
+				2.3,
+				1.0
+			],
+			"to": [
+				15.0,
+				6.3125,
+				15.0
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						14.3138,
+						7.2512,
+						14.7487,
+						7.3766
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						14.7825,
+						7.2512,
+						15.2175,
+						7.3766
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						15.2513,
+						7.2512,
+						15.6862,
+						7.3766
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						0.0013,
+						8.6575,
+						0.4363,
+						8.7829
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						13.1263,
+						7.2512,
+						13.5612,
+						7.6863
+					],
+					"texture": "#0"
+				}
+			},
+			"light_emission": 15
+		}
+	]
+}
