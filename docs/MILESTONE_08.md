@@ -200,8 +200,8 @@ Full historical design context is archived in [ROADMAP_PRE_CONSOLIDATION_2026-10
 
 | Category | Result | Passed/Total | Evidence / Notes |
 |---|---|---|---|
-| Server | PASS | 258/258 | local on `c80877b`; an earlier run failed the known `long_line_works_where_it_is_loaded` flake; [log](evidence/milestone-08/redesign-2026-12-26.txt) |
-| Client | PASS | 22/22 | local, in batches; four re-run after two batches clashed on one port; `redesign-*` in [screenshots](evidence/milestone-08/screenshots/) |
+| Server | PASS | 258/258 | local on `c80877b`; known `long_line` flake failed one earlier run; [log](evidence/milestone-08/redesign-2026-12-26.txt) |
+| Client | PASS | 22/22 | local, in batches; four re-run after a port clash; `redesign-*` in [screenshots](evidence/milestone-08/screenshots/) |
 | Dedicated server | PASS | 1/1 | `BlastFurnaceClientTest` dedicated pass: placed, lit, poured, screen opened |
 | Negative controls | PASS | 3/3 | skip reach 1, full-cube shapes, carts moving nothing each failed its test |
 
