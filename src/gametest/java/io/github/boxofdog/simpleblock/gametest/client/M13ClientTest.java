@@ -324,7 +324,7 @@ public class M13ClientTest implements FabricClientGameTest {
 		});
 		Object[][] views = {
 			{"furnace-front", new Vec3(FURNACE_X - 6.5, g + 3.5, -1.5), new Vec3(FURNACE_X + 0.5, g + 2.2, 7.5)},
-			{"furnace-front-far", new Vec3(FURNACE_X + 9.5, g + 5.0, -3.5), new Vec3(FURNACE_X + 0.5, g + 2.7, 7.5)},
+			{"furnace-front-far", new Vec3(FURNACE_X + 4.5, g + 5.0, -3.5), new Vec3(FURNACE_X + 0.5, g + 2.7, 7.5)},
 			{"mold", new Vec3(FURNACE_X + 3.5, g + 1.5, 4.5), new Vec3(FURNACE_X + 0.5, g + 0.3, 6.5)},
 			{"skip", new Vec3(FURNACE_X + 4.5, g + 4.5, -2.5), new Vec3(FURNACE_X + 8.0, g + 2.5, 1.0)},
 			{"skip-far", new Vec3(FURNACE_X - 2.5, g + 6.0, -3.5), new Vec3(FURNACE_X + 8.0, g + 2.5, 1.0)},
