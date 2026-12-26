@@ -1,0 +1,29 @@
+M08 furnace redesign, code c80877bb43abaef215a86fb86fe0285779dfe083, local container, 2026-12-26
+
+== Server game tests
+[08:18:34] [Server thread/INFO] (simple_block-evidence) M08-F2: blocked placement refused (item kept); placed 48 blocks (furnace, channel, mold) facing the player; breaking one part dropped the furnace item, 150 raw iron, 5 coal blocks and 7 iron blocks and cleared all 48; breaking the mold clears all 48 too; creative break dropped only the contents
+[08:18:34] [Server thread/INFO] (simple_block-evidence) Furnace redesign: middle and hopper solid, every block can be aimed at, corner blocks of layers 3 and 4 filled [0.12, 0.04], open beside the hearth over the footing
+[08:18:36] [Server thread/INFO] (simple_block-evidence) M08-F7 skip -> hopper: [200 raw iron down the chute, copper skip at iron furnace refused, coal skip refused, full furnace refused]
+[08:18:36] [Server thread/INFO] (simple_block-evidence) M08-F6 cart -> hopper: [side-on 100 raw iron tipped in, end-on partial: 16 of 50 to fill 516, 34 kept, from the west 20 raw gold tipped in, copper cart, iron furnace: refused, coal cart: refused, full furnace: refused, block over the rim: refused, rail one level high: refused, rail a block short: refused]; moved 136 in total
+[08:18:50] [Server thread/INFO] (Minecraft) All 258 required tests passed :)
+
+== Client (BlastFurnaceClientTest, singleplayer and dedicated)
+[08:18:55] [Test thread/INFO] (simple_block-evidence) CLIENT M08 FURNACE (m08-furnace): use-key placement made 48 structure blocks on the server, 48 seen by the client, controller Block{simple_block:blast_furnace}[facing=north,lit=false,pouring=false]; lit true, pouring true, mold filled 5/8 part way through the first cast, then the cast block (iron, fill 0), the next fill 5/8 over it; 1 blocks cast at cast_ticks 160; the mold then shows iron
+[08:18:56] [Test thread/INFO] (simple_block-evidence) CLIENT M08 SCREEN (m08-furnace): a use-key press opened the furnace screen showing 300 / 516 raw iron
+[08:19:19] [Test thread/INFO] (simple_block-evidence) CLIENT M08 FURNACE (m08-server-furnace): use-key placement made 48 structure blocks on the server, 48 seen by the client, controller Block{simple_block:blast_furnace}[facing=north,lit=false,pouring=false]; lit true, pouring true, mold filled 4/8 part way through the first cast, then the cast block (iron, fill 0), the next fill 5/8 over it; 1 blocks cast at cast_ticks 160; the mold then shows iron
+[08:19:20] [Test thread/INFO] (simple_block-evidence) CLIENT M08 SCREEN (m08-server-furnace): a use-key press opened the furnace screen showing 300 / 516 raw iron
+
+== Negative controls, one build with three breaks: skip reach 1 instead of 2; every furnace block a full cube; carts move nothing
+[08:23:45] [Server thread/ERROR] (Minecraft) simple_block-gametest:blast_furnace_game_tests_furnace_is_solid_where_it_is_drawn failed at 1754842, 4, 4362792! the stack narrows from layer 2: 1.0 -> 1.0 on tick 0
+[08:23:46] [Server thread/ERROR] (Minecraft) simple_block-gametest:blast_furnace_game_tests_skip_empties_its_chute_into_the_hopper failed at 1754827, 4, 4362813! furnace station: null on tick 2
+[08:23:47] [Server thread/ERROR] (Minecraft) simple_block-gametest:blast_furnace_game_tests_carts_tip_into_the_hopper failed at 1754796, 4, 4362813! side-on: all 100 in: BlastFurnace[minecraft:air x0, fuel 0 minecraft:air, mold 0 minecraft:air at BlockPos{x=1754815, y=8, z=4362821}] on tick 118
+[08:24:39] [Server thread/INFO] (Minecraft) 3 required tests failed :(
+
+== Full client suite, three batches
+Batch 1 (first 11 tests):
+BUILD SUCCESSFUL in 10m 59s
+Batch 2 (next 7 passed; the 8th, M13ClientTest, stopped: its server could not bind the port batch 1 was using):
+[08:26:33] [Server thread/WARN] (Minecraft) **** FAILED TO BIND TO PORT!
+BUILD FAILED in 6m 25s
+Batch 3 (M13ClientTest, M14ClientTest, M14WorldClientTest, M15ClientTest):
+BUILD SUCCESSFUL in 4m 20s

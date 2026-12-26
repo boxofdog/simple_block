@@ -180,3 +180,38 @@ Full historical design context is archived in [ROADMAP_PRE_CONSOLIDATION_2026-10
 - Watch a cast fill, the solid block, and the next fill rise.
 - Stop fuel mid-cast; confirm the fill holds and resumes.
 - Take the output; confirm the mold empties at once.
+
+## Implementation and verification — 2026-12-26
+
+**Metadata:** M08 | PLAYTESTING | Owner-approved Blast Furnace redesign: tapered six-block stack, center hopper, new brick, sloped spout, iron mold.
+
+**Implementation**
+- Commits: `c80877bb43abaef215a86fb86fe0285779dfe083` furnace, models, tests; `29cbf9e9dc8034116c71c4368106e9c7a677fb68` client-test camera
+- Delivered: 48 blocks: 3x3 stack five high, hopper alone on the sixth layer, channel, mold. Carts tip in from any side at the new height. Outline and collision follow the stack. New `blast_furnace_tall` atlas, models and Blockbench files; owner's originals untouched, no longer drawn. Recipe, fuel, casting unchanged.
+- Deviations: supersedes four blocks high and the back-middle hopper. A skip now also empties across one open block, so a shaft right behind the furnace still reaches the hopper.
+
+**CI**
+- Build: NOT RUN | Run ID: UNAVAILABLE | NOT RUN
+- Source SHA: UNAVAILABLE
+- URL: UNAVAILABLE
+- Artifact: UNAVAILABLE. Build runs on `main` and pull requests; this work is on `claude/modest-keller-otyp1g`.
+
+**Tests**
+
+| Category | Result | Passed/Total | Evidence / Notes |
+|---|---|---|---|
+| Server | PASS | 258/258 | local on `c80877b`; an earlier run failed the known `long_line_works_where_it_is_loaded` flake; [log](evidence/milestone-08/redesign-2026-12-26.txt) |
+| Client | PASS | 22/22 | local, in batches; four re-run after two batches clashed on one port; `redesign-*` in [screenshots](evidence/milestone-08/screenshots/) |
+| Dedicated server | PASS | 1/1 | `BlastFurnaceClientTest` dedicated pass: placed, lit, poured, screen opened |
+| Negative controls | PASS | 3/3 | skip reach 1, full-cube shapes, carts moving nothing each failed its test |
+
+**Known gaps**
+- GAP-01: MAJOR — four-block furnaces already placed are not converted; next: break and place again, or use a new world.
+- GAP-02: MINOR — the spout stands 7 px above its block, so a block placed there cuts into it; next: owner decision.
+- GAP-03: MINOR — ore from a skip behind the furnace crosses a one-block gap unseen; next: owner decision on a chute.
+
+**Owner playtest**
+- Place the furnace; walk around it and view it at night while pouring.
+- Build a bridge to the hopper and tip a cart from each side.
+- Raise a skip behind the furnace; confirm it empties.
+- Check the brick, iron and cobblestone up close.
